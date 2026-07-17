@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GMI Ebenhaezer Tangerang</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e1e2a;
+            background: #fcf8f5;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== COLOR TOKENS ===== */
+        :root {
+            --primary: #1a2a4a;
+            --primary-light: #2c3f66;
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --gold-soft: #f5ede0;
+            --white: #ffffff;
+            --off-white: #fcf8f5;
+            --gray: #6b6b7a;
+            --light-gray: #eae7e2;
+            --shadow: 0 8px 32px rgba(26, 42, 74, 0.10);
+            --radius: 16px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--primary);
+            box-shadow: 0 4px 14px rgba(201, 168, 76, 0.35);
+        }
+        .btn-primary:hover {
+            background: #b8942e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 168, 76, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline-dark:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-gold-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+        .btn-gold-outline:hover {
+            background: var(--gold);
+            color: var(--primary);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            padding: 16px 0;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(26, 42, 74, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 10px 0;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links .btn-nav {
+            background: var(--gold);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .nav-links .btn-nav:hover {
+            background: #b8942e;
+            transform: translateY(-2px);
+        }
+        .nav-links .btn-nav::after {
+            display: none;
+        }
+
+        /* Mobile hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: var(--primary);
+            overflow: hidden;
+            padding: 120px 0 80px;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.07;
+            background-image:
+                radial-gradient(circle at 20% 50%, var(--gold) 1px, transparent 1px),
+                radial-gradient(circle at 80% 80%, var(--gold) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3.6rem;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero-content h1 .highlight {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 480px;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            max-width: 460px;
+            aspect-ratio: 4/3;
+            background: linear-gradient(145deg, var(--primary-light), var(--primary));
+            border-radius: var(--radius);
+            border: 2px solid rgba(201, 168, 76, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1rem;
+            text-align: center;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-placeholder i {
+            font-size: 3.6rem;
+            color: var(--gold);
+            opacity: 0.6;
+            margin-bottom: 16px;
+        }
+
+        .hero-image-placeholder .cross {
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            right: -20px;
+            bottom: -30px;
+            font-family: serif;
+        }
+
+        /* ===== SECTION COMMON ===== */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-title .highlight {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .section-desc {
+            color: var(--gray);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== ABOUT ===== */
+        #tentang {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image-placeholder {
+            background: var(--gold-soft);
+            border-radius: var(--radius);
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.1rem;
+            border: 1px solid var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-placeholder i {
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.5;
+            margin-right: 12px;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .stat-item {
+            background: var(--off-white);
+            padding: 20px 16px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--light-gray);
+        }
+
+        .stat-item .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-item .label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* ===== VISI & MISI ===== */
+        #visi-misi {
+            background: var(--off-white);
+        }
+
+        .visi-misi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 16px;
+        }
+
+        .visi-card,
+        .misi-card {
+            background: var(--white);
+            padding: 40px 36px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .visi-card:hover,
+        .misi-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .visi-card .icon,
+        .misi-card .icon {
+            font-size: 2.4rem;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .visi-card h3,
+        .misi-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .visi-card p,
+        .misi-card p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .misi-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .misi-list li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 8px 0;
+            color: var(--gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .misi-list li:last-child {
+            border-bottom: none;
+        }
+
+        .misi-list li i {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        /* ===== JADWAL IBADAH ===== */
+        #jadwal {
+            background: var(--white);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-top: 8px;
+        }
+
+        .schedule-card {
+            background: var(--off-white);
+            padding: 32px 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .schedule-card:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .schedule-card .day {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .schedule-card .time {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .schedule-card .detail {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .schedule-card .badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--primary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .schedule-cta {
+            margin-top: 48px;
+            text-align: center;
+        }
+
+        /* ===== GALERI ===== */
+        #galeri {
+            background: var(--off-white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1/1;
+            background: var(--light-gray);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--gold);
+            transform: scale(1.02);
+            box-shadow: var(--shadow);
+        }
+
+        /* --- CSS khusus untuk gambar di galeri --- */
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Memastikan foto memenuhi kotak persegi */
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05); /* Efek zoom halus saat di-hover */
+        }
+
+        /* Label yang muncul di hover */
+        .gallery-item .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 42, 74, 0.8);
+            color: var(--white);
+            padding: 8px;
+            font-size: 0.75rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover .gallery-label {
+            opacity: 1;
+        }
+
+        /* ===== LOKASI ===== */
+        #lokasi {
+            background: var(--white);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: stretch;
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .location-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .location-info .address {
+            color: var(--gray);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .location-info .address i {
+            color: var(--gold);
+            width: 24px;
+        }
+
+        .location-map {
+            background: var(--light-gray);
+            border-radius: var(--radius);
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            border: 1px solid var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .location-map i {
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.4;
+            margin-bottom: 12px;
+        }
+
+        .location-map .map-label {
+            font-size: 0.9rem;
+            max-width: 260px;
+            text-align: center;
+        }
+
+        /* ===== KONTAK ===== */
+        #kontak {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        #kontak .section-title {
+            color: var(--white);
+        }
+        #kontak .section-desc {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 8px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-item .icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(201, 168, 76, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item .info h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .contact-item .info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 32px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-form h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: var(--gold);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            transition: border 0.3s;
+            outline: none;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0f1a2e;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 0 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .nav-logo {
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            max-width: 280px;
+            line-height: 1.7;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul a {
+            color: rgba(255, 255, 255, 0.6);
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--gold);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .footer-social a:hover {
+            background: var(--gold);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom span {
+            color: var(--gold);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-image-placeholder {
+                max-width: 100%;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .visi-misi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .location-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 20px;
+                transition: right 0.3s ease;
+                box-shadow: -8px 0 32px rgba(0, 0, 0, 0.2);
+                align-items: flex-start;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+            }
+
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-form {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ===== SCROLL ANIMATION (simple) ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== NAV OVERLAY ===== */
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 998;
+        }
+
+        .nav-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Navigasi utama">
+        <div class="container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">✝</span>
+                GMI <span>Ebenhaezer</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks" role="menubar">
+                <li role="none"><a href="#beranda" role="menuitem">Beranda</a></li>
+                <li role="none"><a href="#tentang" role="menuitem">Tentang</a></li>
+                <li role="none"><a href="#visi-misi" role="menuitem">Visi &amp; Misi</a></li>
+                <li role="none"><a href="#jadwal" role="menuitem">Jadwal</a></li>
+                <li role="none"><a href="#galeri" role="menuitem">Galeri</a></li>
+                <li role="none"><a href="#lokasi" role="menuitem">Lokasi</a></li>
+                <li role="none"><a href="#kontak" role="menuitem">Kontak</a></li>
+                <li role="none"><a href="#kontak" class="btn-nav" role="menuitem">Hubungi Kami</a></li>
+            </ul>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- ===== HERO / BERANDA ===== -->
+    <section class="hero" id="beranda">
+        <div class="hero-bg-pattern"></div>
+        <div class="container">
+            <div class="hero-content fade-up">
+                <span class="section-label" style="color: var(--gold-light);">Selamat Datang</span>
+                <h1>
+                    GMI <span class="highlight">Ebenhaezer</span><br />
+                    Tangerang
+                </h1>
+                <p>
+                    Rumah rohani yang hangat bagi setiap jiwa. Kami mengundang Anda
+                    untuk mengalami kasih Tuhan dan persekutuan yang memberkati.
+                </p>
+                <div class="hero-actions">
+                    <a href="#jadwal" class="btn btn-primary">
+                        <i class="fas fa-calendar-alt"></i> Lihat Jadwal Ibadah
+                    </a>
+                    <a href="#kontak" class="btn btn-outline">
+                        <i class="fas fa-envelope"></i> Hubungi Kami
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image fade-up" style="transition-delay:0.2s;">
+                <div class="hero-image-placeholder">
+                    <i class="fas fa-church"></i>
+                    <div style="font-weight:600; color:rgba(255,255,255,0.8); font-size:1.2rem; margin-top:4px;">
+                        GMI Ebenhaezer
+                    </div>
+                    <div style="font-size:0.85rem; color:rgba(255,255,255,0.4);">
+                        Tangerang
+                    </div>
+                    <span class="cross">✝</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TENTANG GEREJA ===== -->
+    <section id="tentang">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-placeholder fade-up">
+                    <i class="fas fa-cross"></i>
+                    <span style="font-weight:500;">GMI Ebenhaezer</span>
+                </div>
+                <div class="about-text fade-up" style="transition-delay:0.15s;">
+                    <span class="section-label">Tentang Kami</span>
+                    <h3>Gereja yang Menginspirasi &amp; Memberkati</h3>
+                    <p>
+                        <strong>GMI Ebenhaezer Tangerang</strong> adalah gereja yang
+                        berkomitmen untuk menjadi terang dan garam di tengah kota.
+                        Kami percaya bahwa setiap orang memiliki tempat di dalam
+                        keluarga Allah, dan kami hadir untuk melayani, mengajar,
+                        dan membawa pengharapan.
+                    </p>
+                    <p>
+                        Dengan semangat kekeluargaan dan pengajaran yang alkitabiah,
+                        kami bertumbuh bersama dalam iman, kasih, dan pelayanan.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="number">2015</div>
+                            <div class="label">Tahun Berdiri</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">7</div>
+                            <div class="label">Komunitas Sel</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">200+</div>
+                            <div class="label">Jemaat Aktif</div>
+                        </div>
+                    </div>
+                    <a href="#visi-misi" class="btn btn-primary" style="margin-top:12px;">
+                        <i class="fas fa-chevron-right"></i> Visi &amp; Misi Kami
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VISI & MISI ===== -->
+    <section id="visi-misi">
+        <div class="container">
+            <div class="text-center fade-up">
+                <span class="section-label">Arah &amp; Panggilan</span>
+                <h2 class="section-title">Visi &amp; <span class="highlight">Misi</span></h2>
+                <p class="section-desc mx-auto">
+                    Kami bergerak bersama untuk memuliakan Tuhan dan melayani sesama
+                    dengan segenap hati.
+                </p>
+            </div>
+
+            <div class="visi-misi-grid">
+                <div class="visi-card fade-up" style="transition-delay:0.1s;">
+                    <div class="icon"><i class="fas fa-eye"></i></div>
+                    <h3>Visi Kami</h3>
+                    <p>
+                        Menjadi gereja yang relevan, bertumbuh dalam pengenalan akan
+                        Kristus, dan menjadi berkat bagi kota Tangerang serta
+                        bangsa Indonesia melalui kasih dan kebenaran Firman Tuhan.
+                    </p>
+                </div>
+
+                <div class="misi-card fade-up" style="transition-delay:0.2s;">
+                    <div class="icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Misi Kami</h3>
+                    <ul class="misi-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Mengajarkan Firman Tuhan dengan jelas dan aplikatif.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Membangun komunitas sel yang kuat dan saling mendukung.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Melayani masyarakat melalui aksi sosial dan kasih nyata.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Mengutus pekerja-pekerja melintasi batas-batas.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center" style="margin-top:48px;">
+                <a href="#kontak" class="btn btn-primary">
+                    <i class="fas fa-hand-holding-heart"></i> Ikut Melayani
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== JADWAL IBADAH ===== -->
+    <section id="jadwal">
+        <div class="container">
+            <div class="text-center fade-up">
+                <span class="section-label">Jadwal Ibadah</span>
+                <h2 class="section-title">Mari Beribadah <span class="highlight">Bersama</span></h2>
+                <p class="section-desc mx-auto">
+                    Kami mengundang Anda untuk hadir dan merasakan hadirat Tuhan
+                    dalam setiap ibadah kami.
+                </p>
+            </div>
+
+            <div class="schedule-grid">
+                <div class="schedule-card fade-up" style="transition-delay:0.05s;">
+                    <div class="day">Minggu Pagi</div>
+                    <div class="time">08:00 &amp; 10:30</div>
+                    <div class="detail">Ibadah Raya</div>
+                    <span class="badge"><i class="fas fa-users"></i> Utama</span>
+                </div>
+                <div class="schedule-card fade-up" style="transition-delay:0.1s;">
+                    <div class="day">Rabu</div>
+                    <div class="time">19:00</div>
+                    <div class="detail">Doa &amp; Pemuridan</div>
+                    <span class="badge"><i class="fas fa-pray"></i> Tengah Pekan</span>
+                </div>
+                <div class="schedule-card fade-up" style="transition-delay:0.15s;">
+                    <div class="day">Jumat</div>
+                    <div class="time">19:00</div>
+                    <div class="detail">Komunitas Sel</div>
+                    <span class="badge"><i class="fas fa-home"></i> Sel</span>
+                </div>
+                <div class="schedule-card fade-up" style="transition-delay:0.2s;">
+                    <div class="day">Sabtu</div>
+                    <div class="time">16:00</div>
+                    <div class="detail">Ibadah Remaja &amp; Pemuda</div>
+                    <span class="badge"><i class="fas fa-child"></i> Generasi Muda</span>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="schedule-cta fade-up">
+                <a href="#kontak" class="btn btn-primary">
+                    <i class="fas fa-phone-alt"></i> Konfirmasi Kehadiran
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALERI ===== -->
+    <section id="galeri">
+        <div class="container">
+            <div class="text-center fade-up">
+                <span class="section-label">Kenangan Iman</span>
+                <h2 class="section-title">Galeri <span class="highlight">Kegiatan</span></h2>
+                <p class="section-desc mx-auto">
+                    Momen-momen indah kebersamaan kami dalam ibadah, kebaktian,
+                    dan pelayanan.
+                </p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Ganti src dengan nama file foto Anda yang berada di folder assets/images/ -->
+                <div class="gallery-item fade-up" style="transition-delay:0.05s;">
+                    <img src="assets/images/gallery-ibadah-raya.jpg" alt="Ibadah Raya Minggu" loading="lazy" />
+                    <div class="gallery-label">Ibadah Raya Minggu</div>
+                </div>
+
+                <div class="gallery-item fade-up" style="transition-delay:0.1s;">
+                    <img src="assets/images/gallery-doa.jpg" alt="Kebaktian Doa Malam" loading="lazy" />
+                    <div class="gallery-label">Kebaktian Doa Malam</div>
+                </div>
+
+                <div class="gallery-item fade-up" style="transition-delay:0.15s;">
+                    <img src="assets/images/gallery-sel.jpg" alt="Komunitas Sel Keluarga" loading="lazy" />
+                    <div class="gallery-label">Komunitas Sel Keluarga</div>
+                </div>
+
+                <div class="gallery-item fade-up" style="transition-delay:0.2s;">
+                    <img src="assets/images/gallery-sosial.jpg" alt="Aksi Sosial dan Kasih" loading="lazy" />
+                    <div class="gallery-label">Aksi Sosial &amp; Kasih</div>
+                </div>
+
+                <div class="gallery-item fade-up" style="transition-delay:0.25s;">
+                    <img src="assets/images/gallery-pemuda.jpg" alt="Ibadah Pemuda" loading="lazy" />
+                    <div class="gallery-label">Ibadah Pemuda</div>
+                </div>
+
+                <div class="gallery-item fade-up" style="transition-delay:0.3s;">
+                    <img src="assets/images/gallery-natal.jpg" alt="Perayaan Natal Gereja" loading="lazy" />
+                    <div class="gallery-label">Perayaan Natal Gereja</div>
+                </div>
+
+                <div class="gallery-item fade-up" style="transition-delay:0.35s;">
+                    <img src="assets/images/gallery-paskah.jpg" alt="Kebaktian Paskah" loading="lazy" />
+                    <div class="gallery-label">Kebaktian Paskah</div>
+                </div>
+
+                <div class="gallery-item fade-up" style="transition-delay:0.4s;">
+                    <img src="assets/images/gallery-persekutuan.jpg" alt="Persekutuan Keluarga" loading="lazy" />
+                    <div class="gallery-label">Persekutuan Keluarga</div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center" style="margin-top:40px;">
+                <a href="#" class="btn btn-outline-dark">
+                    <i class="fas fa-images"></i> Lihat Galeri Lengkap
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LOKASI ===== -->
+    <section id="lokasi">
+        <div class="container">
+            <div class="location-grid">
+                <div class="location-info fade-up">
+                    <span class="section-label">Temukan Kami</span>
+                    <h3>Lokasi Gereja</h3>
+                    <div class="address">
+                        <p>
+                            <i class="fas fa-map-pin"></i>
+                            <strong>GMI Ebenhaezer Tangerang</strong><br />
+                            Jl. Teuku Umar No.39-40, RT.003/RW.001,<br />
+                            Bojong Jaya, Kec. Karawaci,<br />
+                            Kota Tangerang, Banten 15115
+                        </p>
+                    </div>
+                    <a href="https://maps.google.com/maps?q=Jl.+Teuku+Umar+No.39-40,+Bojong+Jaya,+Karawaci,+Tangerang" target="_blank" rel="noopener" class="btn btn-primary">
+                        <i class="fas fa-directions"></i> Buka di Google Maps
+                    </a>
+                </div>
+
+                <div class="location-map fade-up" style="transition-delay:0.15s;">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <div class="map-label">
+                        <strong>GMI Ebenhaezer Tangerang</strong><br />
+                        Jl. Teuku Umar No.39-40, Bojong Jaya
+                    </div>
+                    <div style="margin-top:12px; font-size:0.8rem; opacity:0.6;">
+                        <i class="fas fa-car"></i> Parkir luas tersedia
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== KONTAK ===== -->
+    <section id="kontak">
+        <div class="container">
+            <div class="text-center fade-up">
+                <span class="section-label" style="color:var(--gold-light);">Hubungi Kami</span>
+                <h2 class="section-title">Kirim <span class="highlight">Pesan</span></h2>
+                <p class="section-desc mx-auto" style="color:rgba(255,255,255,0.7);">
+                    Kami akan dengan senang hati mendengar dari Anda. Silakan hubungi
+                    kami melalui formulir atau kontak di bawah ini.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="fade-up">
+                    <div class="contact-item">
+                        <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+                        <div class="info">
+                            <h4>Telepon</h4>
+                            <p>+62 812-3456-7890</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+                        <div class="info">
+                            <h4>Email</h4>
+                            <p>info@gmiebenhaezer.org</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon-circle"><i class="fab fa-whatsapp"></i></div>
+                        <div class="info">
+                            <h4>WhatsApp</h4>
+                            <p>+62 812-3456-7890</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon-circle"><i class="fab fa-instagram"></i></div>
+                        <div class="info">
+                            <h4>Instagram</h4>
+                            <p>@gmiebenhaezer_tgr</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon-circle"><i class="fab fa-youtube"></i></div>
+                        <div class="info">
+                            <h4>YouTube</h4>
+                            <p>GMI Ebenhaezer Tangerang</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form fade-up" style="transition-delay:0.15s;">
+                    <h4><i class="fas fa-pen-alt" style="margin-right:10px;"></i>Kirim Pesan</h4>
+                    <!-- Ganti action dengan endpoint Anda (misal: https://formspree.io/f/xxxx) -->
+                    <form id="contactForm" action="" method="POST">
+                        <input type="text" name="name" placeholder="Nama lengkap" required />
+                        <input type="email" name="email" placeholder="Alamat email" required />
+                        <input type="text" name="subject" placeholder="Subjek" />
+                        <textarea name="message" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Kirim Pesan
+                        </button>
+                    </form>
+                    <!-- Catatan: jika tidak ada action, pesan hanya akan mampir ke konsol browser. 
+                         Untuk pengiriman nyata, integrasikan dengan Formspree atau API Vercel. -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <span class="logo-icon">✝</span>
+                        GMI <span>Ebenhaezer</span>
+                    </a>
+                    <p>
+                        Gereja yang berpusat pada Kristus, mengasihi sesama,
+                        dan menjadi berkat bagi kota Tangerang.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#tentang">Tentang</a></li>
+                        <li><a href="#visi-misi">Visi &amp; Misi</a></li>
+                        <li><a href="#jadwal">Jadwal Ibadah</a></li>
+                        <li><a href="#galeri">Galeri</a></li>
+                        <li><a href="#lokasi">Lokasi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Ibadah</h4>
+                    <ul>
+                        <li><a href="#jadwal">Minggu 08:00 &amp; 10:30</a></li>
+                        <li><a href="#jadwal">Rabu 19:00</a></li>
+                        <li><a href="#jadwal">Jumat 19:00</a></li>
+                        <li><a href="#jadwal">Sabtu 16:00</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><a href="#kontak">Hubungi Kami</a></li>
+                        <li><a href="#kontak">Doa &amp; Konseling</a></li>
+                        <li><a href="#kontak">Bergabung Melayani</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>
+                    &copy; 2026 <strong>GMI Ebenhaezer Tangerang</strong>.
+                    Dibangun dalam kasih.
+                </span>
+                <span style="font-size:0.85rem;">
+                    <i class="fas fa-heart" style="color:var(--gold);"></i>
+                    Soli Deo Gloria
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---- Navbar scroll ----
+            const navbar = document.getElementById('navbar');
+            let lastScroll = 0;
+
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+                if (currentScroll > 60) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                lastScroll = currentScroll;
+            });
+
+            // ---- Mobile menu ----
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const navOverlay = document.getElementById('navOverlay');
+
+            function toggleMenu() {
+                const isOpen = navLinks.classList.toggle('open');
+                hamburger.classList.toggle('active');
+                navOverlay.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            }
+
+            hamburger.addEventListener('click', toggleMenu);
+            navOverlay.addEventListener('click', toggleMenu);
+
+            // Close menu on link click
+            document.querySelectorAll('.nav-links a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (navLinks.classList.contains('open')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // ---- Fade-up on scroll (Intersection Observer) ----
+            const fadeEls = document.querySelectorAll('.fade-up');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, {
+                    threshold: 0.15,
+                    rootMargin: '0px 0px -30px 0px'
+                });
+
+                fadeEls.forEach(function(el) {
+                    observer.observe(el);
+                });
+            } else {
+                // Fallback: show all
+                fadeEls.forEach(function(el) {
+                    el.classList.add('visible');
+                });
+            }
+
+            // ---- Smooth anchor scroll ----
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        const navHeight = navbar.offsetHeight;
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset -
+                            navHeight - 12;
+                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    }
+                });
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
